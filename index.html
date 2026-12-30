@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JORI — Shop • Connect • Earn</title>
+<style>
+:root{--bg:#09090b;--panel:#171719;--gold:#e5bd62;--muted:#aaa;--line:#3c3220;--green:#35c979}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:15px/1.5 Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b0bf5;border-bottom:1px solid var(--line);padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-weight:900;font-size:26px;letter-spacing:3px;color:var(--gold)}nav{display:flex;gap:14px;flex-wrap:wrap}nav button{background:none;border:0;color:#ddd;font-weight:600;cursor:pointer;padding:7px}
+main{max-width:1100px;margin:auto;padding:24px 18px}.hero{border:1px solid var(--line);border-radius:20px;padding:28px;background:linear-gradient(135deg,#211b10,#111114)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.08;color:var(--gold);margin:12px 0}h2{color:var(--gold);margin:0 0 12px;font-size:23px}h3{margin:7px 0;color:#fff}
+p{color:#c6c6c6}.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;background:#392d16;color:#f4d58d;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}.card{background:var(--panel);border:1px solid #302a20;border-radius:16px;padding:18px}
+.price{font-size:24px;font-weight:800;color:var(--gold)}button,.btn{background:var(--gold);color:#17130b;border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#292929;color:#eee;border:1px solid #51432a}button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea,select{width:100%;padding:12px;border:1px solid #51432a;border-radius:9px;background:#0d0d0f;color:#fff;margin:6px 0 12px;font:inherit}
+label{display:block;color:#ddd;font-size:13px;margin-top:8px}.notice{background:#211c12;border-left:4px solid var(--gold);padding:13px;border-radius:8px;color:#e9dfc8;margin:14px 0}
+section{scroll-margin-top:90px;margin-top:22px}.hidden{display:none!important}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.product{min-height:160px;display:flex;flex-direction:column;justify-content:space-between}.symbol{font-size:30px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#status{color:var(--green);min-height:20px}.chatlog{background:#0d0d0f;border-radius:10px;padding:12px;min-height:80px;max-height:220px;overflow:auto}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:22px;text-align:center;color:#888;font-size:12px}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{gap:4px}nav button{padding:6px;font-size:12px}main{padding:16px 12px}}
+</style>
+</head>
+<body>
+<header><div class="logo">JORI</div><nav>
+<button onclick="show('home')">Home</button><button onclick="show('shop')">Shop</button><button onclick="show('community')">Cyber Friend</button><button onclick="show('affiliate')">Affiliate</button><button onclick="show('mining')">Mining</button><button onclick="show('account')">My Account</button>
+</nav></header>
+<main>
+<section id="home">
+<div class="hero"><span class="tag">SHOP • CONNECT • EARN</span><h1>Welcome to JORI.</h1><p>Your place to discover products, connect with a community and learn about the JORI membership programme.</p><button onclick="show('shop')">Explore shopping</button> <button class="secondary" onclick="show('account')">Create account</button></div>
+<div class="grid">
+<div class="card"><div class="symbol">🛍️</div><h3>Online shopping</h3><p>Browse the sample product catalogue.</p><button onclick="show('shop')">Visit shop</button></div>
+<div class="card"><div class="symbol">👥</div><h3>Cyber Friend</h3><p>A community space for member profiles and posts.</p><button onclick="show('community')">Explore community</button></div>
+<div class="card"><div class="symbol">🎁</div><h3>Affiliate</h3><p>See the proposed referral programme rules.</p><button onclick="show('affiliate')">View referrals</button></div>
+<div class="card"><div class="symbol">⛏️</div><h3>Mining information</h3><p>Demo mining only. No real deposits or returns.</p><button onclick="show('mining')">View mining</button></div>
+</div>
+</section>
+<section id="shop" class="hidden"><h2>JORI Shop</h2><p class="muted">Sample catalogue — products and prices are illustrative.</p><div class="grid">
+<div class="card product"><div><div class="symbol">🎧</div><h3>Wireless Headphones</h3><div class="price">₦18,500</div></div><button onclick="cart('Wireless Headphones')">Add to cart</button></div>
+<div class="card product"><div><div class="symbol">⌚</div><h3>Smart Watch</h3><div class="price">₦25,000</div></div><button onclick="cart('Smart Watch')">Add to cart</button></div>
+<div class="card product"><div><div class="symbol">👟</div><h3>Sneakers</h3><div class="price">₦32,000</div></div><button onclick="cart('Sneakers')">Add to cart</button></div>
+<div class="card product"><div><div class="symbol">🎒</div><h3>Luxury Backpack</h3><div class="price">₦22,000</div></div><button onclick="cart('Luxury Backpack')">Add to cart</button></div>
+</div><div class="card"><h3>Your demo cart</h3><p id="cart">No items added yet.</p><small class="muted">Checkout is not connected to payments.</small></div></section>
+<section id="community" class="hidden"><h2>Cyber Friend Community</h2><div class="notice">Community preview. Be respectful and do not share private information.</div><div class="card"><h3>Community noticeboard</h3><p>Welcome to JORI Cyber Friend! Connect, share interests and support other members.</p><label>Write a sample community post</label><textarea id="postText" rows="3" placeholder="Share something with the community..."></textarea><button onclick="post()">Publish preview post</button><div id="posts"></div></div></section>
+<section id="affiliate" class="hidden"><h2>JORI Affiliate Programme</h2><div class="grid"><div class="card"><div class="muted">Proposed reward</div><div class="price">₦2,000</div><p>For each eligible new member after their subscription is successfully paid and verified.</p></div><div class="card"><div class="muted">Membership price</div><div class="price">₦1,000</div><p>One-time lifetime subscription, subject to final business and legal review.</p></div></div><div class="notice">This is a design preview, not an active rewards programme. No referral rewards are currently payable. A secure backend must prevent self-referrals, duplicate claims and fraudulent activity.</div></section>
+<section id="mining" class="hidden"><h2>JORI Mining</h2><span class="tag">DEMO ONLY</span><div class="notice"><b>Provider verification pending.</b> JORI has not connected a verified mining provider. This page does not accept deposits, run real mining or promise earnings.</div><div class="grid"><div class="card"><div class="muted">Demo wallet</div><div class="price" id="coins">1,000 J-COINS</div><p class="muted">Virtual credits only. No cash value.</p></div><div class="card"><div class="muted">Mining status</div><h3>Simulation only</h3><p class="muted">No real hashrate, production or payouts.</p></div></div><button onclick="demoMine()">Try demo mining (+10 J-COINS)</button><p class="muted">Demo credits cannot be deposited, withdrawn, transferred or exchanged for money.</p><div class="card"><h3>Mining information</h3><p>Before any real provider is considered, JORI must verify its identity, equipment, contracts, operating costs, risks and independently checkable production records.</p></div></section>
+<section id="account" class="hidden"><h2>Customer account</h2><div class="notice">Account form preview only. This page does not create or store real accounts. Do not enter a real password here.</div><div class="grid"><div class="card"><h3>Create an account (preview)</h3><label>Username</label><input placeholder="Choose a username"><label>Email</label><input type="email" placeholder="you@example.com"><label>Password (demo only)</label><input type="password" placeholder="Demo password"><label>Bio</label><textarea rows="2" placeholder="Tell the community about yourself"></textarea><button onclick="alert('Preview only: connect secure authentication and database before registration.')">Preview registration</button></div><div class="card"><h3>Membership plan</h3><div class="price">₦1,000</div><p>One-time lifetime subscription — proposed plan.</p><p class="muted">Payment and membership activation are not connected yet.</p></div></div></section>
+<div id="status" aria-live="polite"></div>
+<footer>JORI website prototype · Black & gold edition · Not a live store, payment service or mining platform.</footer>
+</main>
+<script>
+let cartItems=[];let credits=1000;
+function show(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function cart(name){cartItems.push(name);document.getElementById('cart').textContent=cartItems.join(', ');document.getElementById('status').textContent=name+' added to your demo cart.';}
+function post(){let t=document.getElementById('postText'),v=t.value.trim();if(!v)return;let p=document.createElement('p');p.textContent='You: '+v;document.getElementById('posts').prepend(p);t.value='';}
+function demoMine(){credits+=10;document.getElementById('coins').textContent=credits.toLocaleString('en-NG')+' J-COINS';document.getElementById('status').textContent='10 demo credits added. No money was earned.';}
+</script>
+</body></html>
